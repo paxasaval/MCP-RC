@@ -63,7 +63,7 @@ export function register(server: McpServer) {
         ultimo && base ? pp(ultimo[campo] - base[campo]) : "—";
 
       return [
-        `## Morosidad al ${corte.fecha} (mora > ${dias_mora} días)`,
+        `## Morosidad al ${corte.fecha} (mora ≥ ${dias_mora} días)`,
         textoFiltros(f),
         "",
         // `operaciones` del resumen son las operaciones en mora (coincide con la suma de operacionesMora por segmento).

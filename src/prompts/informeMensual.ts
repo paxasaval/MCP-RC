@@ -18,7 +18,7 @@ export function register(server: McpServer) {
     ({ periodo, dias_mora }) => {
       const mes = periodo ? `el corte ${periodo}` : "el último corte cargado";
       const dias = dias_mora && /^\d+$/.test(dias_mora) ? Number(dias_mora) : 30;
-      const texto = `Prepara el informe mensual de calidad de cartera para ${mes}, con mora > ${dias} días, usando las herramientas de RC en este orden:
+      const texto = `Prepara el informe mensual de calidad de cartera para ${mes}, con umbral de mora de ${dias} días, usando las herramientas de RC en este orden:
 
 1. **Resumen**: llama a \`rc_resumen_morosidad\`${periodo ? ` con periodo="${periodo}"` : ""} y dias_mora=${dias}. Anota el saldo, la mora normal y la ajustada, y su variación mensual y anual en pp.
 2. **Dónde está el deterioro**: llama a \`rc_morosidad_por_dimension\` con dimension="oficina" y luego con dimension="destino_contable". Elige la dimensión y el valor con mayor deterioro (mayor mora o mayor participación en la mora total) y repite esa dimensión con desglose=true.

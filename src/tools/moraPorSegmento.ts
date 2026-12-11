@@ -85,7 +85,7 @@ export function register(server: McpServer) {
         if (serie.length === 0) return `Sin datos para ${segmento}="${valor}". Revisa el valor con el ranking del segmento.`;
         const orden = [...serie].sort((a, b) => b.fechaCorteID - a.fechaCorteID);
         return [
-          `## Evolución de la mora de ${segmento} = "${valor}" (mora > ${dias_mora} días)`,
+          `## Evolución de la mora de ${segmento} = "${valor}" (mora ≥ ${dias_mora} días)`,
           textoFiltros(f),
           "",
           tabla(orden, [
@@ -104,7 +104,7 @@ export function register(server: McpServer) {
       if (filas.length === 0) return `Sin datos del segmento ${segmento} para el corte ${corte.fecha}.`;
       const orden = [...filas].sort((a, b) => b.saldoTotal - a.saldoTotal);
       return [
-        `## Mora por ${segmento} al ${corte.fecha} (mora > ${dias_mora} días)`,
+        `## Mora por ${segmento} al ${corte.fecha} (mora ≥ ${dias_mora} días)`,
         textoFiltros(f),
         "Ordenado por saldo total. Δ = cambio de la mora normal frente al mes anterior.",
         "",

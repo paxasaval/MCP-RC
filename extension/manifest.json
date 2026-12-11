@@ -1,0 +1,69 @@
+{
+  "manifest_version": "0.3",
+  "name": "rc-riesgo-crediticio",
+  "display_name": "RC Riesgo Crediticio (IDCE)",
+  "version": "0.4.1",
+  "description": "Consulta en lenguaje natural la cartera de crédito de tu cooperativa en RC: morosidad, cosechas, matriz de transición, pérdida esperada, recuperación, desembolsos y analítica de riesgo.",
+  "long_description": "Conecta Claude con el sistema de Riesgo Crediticio (RC) de IDCE instalado en tu cooperativa. Solo lectura: Claude consulta los indicadores con tu usuario del SSO y ve únicamente los datos a los que ese usuario tiene acceso. La contraseña se guarda cifrada en tu equipo y el inicio de sesión y su renovación son automáticos.",
+  "author": {
+    "name": "IDCE Consulting",
+    "email": "ia.lab@idceconsulting.com"
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.mjs"],
+      "env": {
+        "RC_API_URL": "${user_config.api_url}",
+        "RC_SSO_URL": "${user_config.sso_url}",
+        "RC_INSTITUCION_ID": "${user_config.institucion_id}",
+        "RC_USUARIO": "${user_config.usuario}",
+        "RC_CLAVE": "${user_config.clave}"
+      }
+    }
+  },
+  "user_config": {
+    "usuario": {
+      "type": "string",
+      "title": "Usuario",
+      "description": "Tu usuario del SSO de IDCE (el mismo con el que entras a RC).",
+      "required": true
+    },
+    "clave": {
+      "type": "string",
+      "title": "Contraseña",
+      "description": "Tu contraseña del SSO. Se guarda cifrada en este equipo.",
+      "sensitive": true,
+      "required": true
+    },
+    "api_url": {
+      "type": "string",
+      "title": "URL de la API de RC",
+      "description": "La entrega IDCE o el área de TI de tu cooperativa.",
+      "default": "http://192.168.1.5:98/api",
+      "required": true
+    },
+    "sso_url": {
+      "type": "string",
+      "title": "URL del SSO",
+      "description": "La entrega IDCE o el área de TI de tu cooperativa.",
+      "default": "http://192.168.1.5:92/api",
+      "required": true
+    },
+    "institucion_id": {
+      "type": "number",
+      "title": "Código de institución",
+      "description": "Código de tu cooperativa en el SSO. Normalmente no hay que cambiarlo.",
+      "default": 12019,
+      "required": true
+    }
+  },
+  "compatibility": {
+    "platforms": ["win32", "darwin"],
+    "runtimes": { "node": ">=18.0.0" }
+  },
+  "tools_generated": true,
+  "prompts_generated": true
+}

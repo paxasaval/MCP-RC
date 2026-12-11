@@ -38,6 +38,9 @@ export function tabla<T>(filas: T[], columnas: Columna<T>[], max = MAX_FILAS): s
   return lineas.join("\n");
 }
 
+/** Bloque de trazabilidad al pie de una respuesta: de dónde sale y cómo auditarla. */
+export const trazabilidad = (lineas: string[]) => `\n---\n**Trazabilidad:** ${lineas.join(" ")}`;
+
 export const ok = (texto: string): CallToolResult => ({ content: [{ type: "text", text: texto }] });
 
 /**

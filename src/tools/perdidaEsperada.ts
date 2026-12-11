@@ -2,7 +2,7 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { rcGet } from "../api/rcClient.js";
 import { fechaDeId, normalizarFecha, resolverCorte } from "../api/resolvers.js";
-import { manejar, pct, tabla, usd } from "../utils/formato.js";
+import { manejar, pct, tabla, trazabilidad, usd } from "../utils/formato.js";
 import { periodo, VENTANAS, type Ventana } from "./comunes.js";
 
 interface CalculoUltimo {
@@ -119,6 +119,15 @@ export function register(server: McpServer) {
           ]),
         );
       }
+      partes.push(
+        trazabilidad([
+          m
+            ? `Modelo calibrado el ${normalizarFecha(m.fechaCreacion) ?? m.fechaCreacion} (datos ${fechaDeId(m.fechaDesdeID).slice(0, 7)} → ${fechaDeId(m.fechaHastaID).slice(0, 7)}), corte ${corte.fecha}.`
+            : `Corte ${corte.fecha}.`,
+          "Fuente: API RC · Perdida/GetResumenPE, GetProvisionVsPE, GetPerdidaInesperada.",
+          "Metodología: rc_metodologia tema='perdida_esperada' · Evidencia: rc_auditoria_perdida (vistas modelo, parametros, conciliacion, backtesting).",
+        ]),
+      );
       return partes.filter((p, i) => p !== "" || i > 1).join("\n");
     }),
   );

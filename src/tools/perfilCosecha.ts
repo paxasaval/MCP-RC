@@ -90,7 +90,7 @@ export function register(server: McpServer) {
       const totalColocado = filas.reduce((s, r) => s + r.colocacion, 0);
 
       return [
-        `## Cohorte ${cohorte} por ${perfil} (mora > ${dias_mora} días, ${tipo === "PRE" ? "prevalencia" : "deterioro inicial"})`,
+        `## Cohorte ${cohorte} por ${perfil} (umbral de mora ${dias_mora} días, ${tipo === "PRE" ? "prevalencia" : "deterioro inicial"})`,
         textoFiltros({ ...f, producto }),
         `Colocación total ${usd(totalColocado)}. Madurez analizada M${m}${mFinal !== m ? ` y M${mFinal}` : ""}. "Mora del segmento" = saldo en mora / colocación del segmento.`,
         "",

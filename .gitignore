@@ -2,3 +2,8 @@ node_modules/
 dist/
 .env
 *.log
+extension/server/
+dist-ext/
+src/metodologias/textos.ts
+build/
+dist-instalador/

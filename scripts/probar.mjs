@@ -36,6 +36,15 @@ const casos = [
   ["rc_limites_riesgo", {}],
   ["rc_eficiencia_score", {}],
   ["rc_renovaciones_encubiertas", {}],
+  // Metodología y auditoría
+  ["rc_metodologia", { tema: "indice" }],
+  ["rc_auditoria_perdida", { vista: "modelo" }],
+  ["rc_auditoria_perdida", { vista: "exploracion" }],
+  ["rc_auditoria_perdida", { vista: "conciliacion" }],
+  ["rc_auditoria_perdida", { vista: "backtesting" }],
+  ["rc_auditoria_perdida", { vista: "distribucion" }],
+  ["rc_auditoria_perdida", { vista: "operaciones", top: 10 }],
+  ["rc_renovaciones_encubiertas", { vista: "patrones" }],
 ];
 
 const filtro = process.argv.slice(2);

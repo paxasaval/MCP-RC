@@ -53,7 +53,7 @@ export function register(server: McpServer) {
       const config = configs?.[0];
       const mora = indicador === "mora_normal" ? resumen?.[0]?.morosidad : resumen?.[0]?.morosidadAjustada;
 
-      const partes = [`## Límites de riesgo — ${nombreIndicador} al ${corte.fecha} (mora > ${dias_mora} días)`, ""];
+      const partes = [`## Límites de riesgo — ${nombreIndicador} al ${corte.fecha} (mora ≥ ${dias_mora} días)`, ""];
       if (!config) {
         partes.push(`No hay un límite aprobado para ${nombreIndicador}. Morosidad actual: ${pct(mora)}.`);
       } else {

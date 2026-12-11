@@ -11,9 +11,9 @@ const GLOSARIO = `# Glosario de Riesgo Crediticio (RC)
 - Internamente RC guarda las fechas como días transcurridos desde 1950-01-01; las herramientas ya hacen la conversión.
 
 ## Morosidad
-- **Días de mora**: días de atraso de una operación. El umbral habitual es 30: una operación con más de 30 días de atraso está "en mora". Las herramientas aceptan otros umbrales (15, 60, 90…).
+- **Días de mora**: días de atraso de una operación. El umbral habitual es 30: una operación con 30 o más días de atraso está "en mora" (en cosechas y límites se usa estrictamente más de 30). Las herramientas aceptan otros umbrales (15, 60, 90…).
 - **Saldo total**: capital pendiente de la cartera vigente al corte (USD).
-- **Saldo en riesgo**: saldo completo (por vencer + no devenga intereses + vencido) de las operaciones en mora.
+- **Saldo en riesgo**: parte vencida + parte que no devenga intereses de las operaciones en mora (no incluye la parte por vencer).
 - **Morosidad normal** = saldo en riesgo / saldo total (%).
 - **Cartera castigada**: saldo dado de baja contablemente por incobrable.
 - **Morosidad ajustada** = saldo en riesgo ajustado / (saldo total + castigado). Incluye los castigos, así que siempre es mayor o igual que la normal y no "mejora" al castigar.

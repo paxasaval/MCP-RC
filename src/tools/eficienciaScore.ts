@@ -34,9 +34,9 @@ export function register(server: McpServer) {
   server.registerTool(
     "rc_eficiencia_score",
     {
-      title: "Eficiencia del score de originación",
+      title: "Eficiencia del score de buró de originación",
       description:
-        "Mide qué tan bien el score de originación separa a los buenos de los malos pagadores. Toma los créditos desembolsados " +
+        "Mide qué tan bien el score de buró registrado al originar el crédito (ScoreBuroOrigen) separa a los buenos de los malos pagadores. Toma los créditos desembolsados " +
         "entre `desde` y `hasta`, observa su comportamiento durante `horizonte_meses` y los ordena en deciles de score. Devuelve " +
         "por decil el rango de score, los clientes, los malos, la tasa de malos (%), las odds y el KS, más el KS máximo y el " +
         "Gini total (0–1; por encima de 0.4 se considera buena discriminación). Úsala para '¿qué tan bien discrimina el score?'.",

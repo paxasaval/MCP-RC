@@ -41,7 +41,7 @@ export function register(server: McpServer) {
       const rango = (v: number) => r.rangos?.find((x) => v >= x.min && v <= x.max)?.etiqueta ?? "fuera de rango";
 
       return [
-        `## Pronóstico de mora ${tipo} a ${meses} meses (mora > ${dias_mora} días)`,
+        `## Pronóstico de mora ${tipo} a ${meses} meses (umbral de mora ${dias_mora} días)`,
         "",
         tabla(filas, [
           { titulo: "Mes", valor: (f) => f.mes },

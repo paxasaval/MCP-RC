@@ -99,7 +99,7 @@ export function register(server: McpServer) {
       ];
 
       const partes = [
-        `## Morosidad por ${dimension} al ${corte.fecha} (mora > ${dias_mora} días)`,
+        `## Morosidad por ${dimension} al ${corte.fecha} (mora ≥ ${dias_mora} días)`,
         `Total: saldo ${usd(totalSaldo)}, saldo en mora ${usd(totalMora)} (${pct(totalSaldo ? (100 * totalMora) / totalSaldo : null)}). Ordenado por ${ordenar_por}.`,
         "",
         tabla(orden, columnas, top),

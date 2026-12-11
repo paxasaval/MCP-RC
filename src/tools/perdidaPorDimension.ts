@@ -2,7 +2,7 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { rcGet } from "../api/rcClient.js";
 import { resolverCorte, resolverOpcional } from "../api/resolvers.js";
-import { manejar, pct, tabla, usd } from "../utils/formato.js";
+import { manejar, pct, tabla, trazabilidad, usd } from "../utils/formato.js";
 import { periodo, textoFiltros, VENTANAS, ventana } from "./comunes.js";
 
 type Fila = Record<string, unknown> & {
@@ -90,6 +90,12 @@ export function register(server: McpServer) {
           ],
           top,
         ),
+        "",
+        "PD y LGD del grupo son promedios ponderados por EAD; como el grupo mezcla calificaciones, EAD × PD × LGD no coincide exactamente con su PE (la identidad solo es exacta por calificación).",
+        trazabilidad([
+          `Fuente: API RC · ${def.endpoint} (sp_perdidaDetalle), ventana ${ventana}${corte ? `, corte ${corte.fecha}` : ""}. Excluye castigadas, calificación E y operaciones canceladas en el mes.`,
+          "Metodología: rc_metodologia tema='perdida_esperada' sección='PE por dimensión' · Evidencia: rc_auditoria_perdida vista='conciliacion'.",
+        ]),
       ].join("\n");
     }),
   );

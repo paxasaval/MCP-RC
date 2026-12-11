@@ -1,35 +1,45 @@
 // Cliente HTTP de la API .NET de RC.
-// Reenvía el token del cliente (la API filtra por institución a partir del JWT)
+// Reenvía el token de la sesión (la API filtra por institución a partir del JWT)
 // y traduce los errores HTTP a mensajes legibles para Claude.
+import { RcError } from "./errores.js";
+import { invalidarSesion, obtenerToken } from "./sesion.js";
 
-export class RcError extends Error {}
+export { RcError };
 
 type Valor = string | number | boolean | undefined | null;
 
 // Igual que el frontend (120 s): algunos endpoints, como GetFechaCorte, tardan decenas de segundos.
 const TIMEOUT_POR_DEFECTO_MS = 120_000;
 
-function config() {
+function apiUrl() {
   const url = process.env.RC_API_URL?.replace(/\/+$/, "");
-  const token = process.env.RC_API_TOKEN;
-  if (!url || !token) {
-    throw new RcError(
-      "Falta configurar RC_API_URL y/o RC_API_TOKEN (archivo .env o variables de entorno del servidor MCP).",
-    );
-  }
-  return { url, token };
+  if (!url) throw new RcError("Falta configurar la URL de la API de RC (RC_API_URL).");
+  return url;
 }
 
 /**
  * GET a la API de RC. Los parámetros vacíos (undefined, null o "") no se envían.
  * Los arrays se envían como claves repetidas (?a=1&a=2).
+ * Si la API rechaza el token (401), se inicia sesión de nuevo y se reintenta una vez.
  */
 export async function rcGet<T>(
   endpoint: string,
   params: Record<string, Valor | Valor[]> = {},
   timeoutMs = TIMEOUT_POR_DEFECTO_MS,
 ): Promise<T> {
-  const { url, token } = config();
+  try {
+    return await rcGetUnaVez<T>(endpoint, params, timeoutMs);
+  } catch (e) {
+    if (e instanceof TokenRechazado && invalidarSesion()) return rcGetUnaVez<T>(endpoint, params, timeoutMs);
+    throw e;
+  }
+}
+
+class TokenRechazado extends RcError {}
+
+async function rcGetUnaVez<T>(endpoint: string, params: Record<string, Valor | Valor[]>, timeoutMs: number): Promise<T> {
+  const url = apiUrl();
+  const token = await obtenerToken();
   const query = new URLSearchParams();
   for (const [clave, valor] of Object.entries(params)) {
     for (const v of Array.isArray(valor) ? valor : [valor]) {
@@ -50,15 +60,16 @@ export async function rcGet<T>(
       throw new RcError(`La API de RC no respondió en ${timeoutMs / 1000} s (${endpoint}).`);
     }
     console.error(`[rc] fallo de red en ${endpoint}:`, e);
-    throw new RcError(`No se pudo conectar con la API de RC (${endpoint}). Revisa RC_API_URL y la red.`);
+    throw new RcError(`No se pudo conectar con la API de RC (${endpoint}). Revisa la URL de la API y la red.`, "RED_API");
   }
 
   const cuerpo = await res.text();
   if (!res.ok) {
     console.error(`[rc] HTTP ${res.status} en ${endpoint}: ${cuerpo.slice(0, 300)}`);
-    if (res.status === 401 || res.status === 403) {
-      throw new RcError(`Sin permiso para este módulo en RC (HTTP ${res.status}). El token puede haber expirado.`);
+    if (res.status === 401) {
+      throw new TokenRechazado("La sesión en RC no es válida o expiró (HTTP 401). Vuelve a intentarlo; si persiste, revisa el usuario configurado.");
     }
+    if (res.status === 403) throw new RcError("Tu usuario no tiene permiso para este módulo en RC (HTTP 403).");
     if (res.status === 404) {
       // Algunos endpoints (p. ej. renovaciones) explican el 404 en un ProblemDetails.
       let detalle = "";
